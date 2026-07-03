@@ -10,7 +10,14 @@
     -touch requirements.txt
     -touch README.md
 
-fastapi_learn_demo/ ├── app/ │ ├── **init**.py │ └── main.py ├── requirements.txt └── README.md
+    ```
+    fastapi_learn_demo/
+    ├── app/
+    │    ├── **init**.py
+    │    └── main.py
+    ├── requirements.txt
+    └── README.md
+    ```
 
 # 第 2 步：写依赖
 
@@ -52,3 +59,12 @@ running"} 返回 JSON 数据。
 在项目根目录执行：uvicorn app.main:app --reload --host 127.0.0.1 --port
 8000 这里重点理解：app.main:app 意思是：app/main.py 文件里的 app 变量打开浏览器访问： http://127.0.0.1:8000/ http://127.0.0.1:8000/health
 http://127.0.0.1:8000/docs 你应该看到：{"message": "FastAPI is running"} 和：{"status": "ok"}
+
+app.main：表示 app/main.py app.main:app：表示读取 main.py 里的 app 对象 --reload：代码改了自动重启，开发时用 --port 8000：服务端口
+
+## 创建管理员
+
+```bash
+python scripts/create_admin.py
+
+```

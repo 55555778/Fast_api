@@ -1,16 +1,22 @@
+# 第一阶段初始化项目
 fastapi>=0.115,<1  #后端Web框架
 uvicorn[standard]>=0.30,<1 #uvicorn是一个用于运行FastAPI应用的ASGI服务器
 # pydantic-settings>=2.0,<3 #用于配置管理和数据验证的库
 python-dotenv>=1.0,<2
 
-# 初始化 项目，生成虚拟环境、安装依赖、启动项目
-# python3 -m venv .venv
-# source .venv/bin/activate
-# python -m pip install -r requirements.txt
-# 启动项目
-# uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 
+# 第二阶段 安装数据库相关依赖
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
 
-# app.main：表示 app/main.py
-# app.main:app：表示读取 main.py 里的 app 对象
-# --reload：代码改了自动重启，开发时用
-# --port 8000：服务端口
+# 处理数据验证和序列化
+email-validator>=2.0,<3 
+# 第三阶段 安装密码加密相关依赖
+passlib[bcrypt]>=1.7,<2
+bcrypt==4.0.1
+
+# 数据库迁移工具 ，在根目录 alembic init alembic 初始化文件
+alembic>=1.13,<2
+
+
+# JWT
+PyJWT>=2.10,<3
