@@ -68,3 +68,16 @@ app.main：表示 app/main.py app.main:app：表示读取 main.py 里的 app 对
 python scripts/create_admin.py
 
 ```
+
+## docker 操作
+
+```
+    docker compose up -d
+
+```
+
+## 用户账号：
+
+```admin admin123456 /user 123456
+
+```

@@ -20,3 +20,7 @@ alembic>=1.13,<2
 
 # JWT
 PyJWT>=2.10,<3
+
+
+# 处理文件上传
+python-multipart>=0.0.9,<1

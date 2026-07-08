@@ -2,7 +2,8 @@
 from fastapi import FastAPI # 导入 FastAPI 类，用于创建应用对象
 from app.api.router import api_router # 导入路由对象
 from app.core.config import settings # 导入应用配置实例
-
+from pathlib import Path # 导入 Path 类，用于处理文件路径
+from fastapi.staticfiles import StaticFiles # 导入静态文件处理类
 # 注册路由
 # 注册中间件
 # 注册异常处理
@@ -13,6 +14,14 @@ app = FastAPI(
     debug=settings.debug
 ) # 创建一个 FastAPI 实例，用于定义应用
 # 这是创建 FastAPI 应用对象。
+
+
+
+# 注册静态文件处理
+UPLOAD_DIR=Path("uploads")
+UPLOAD_DIR.mkdir(exist_ok=True)
+app.mount("/uploads",StaticFiles(directory=UPLOAD_DIR),name="uploads")
+
 
 app.include_router(api_router,prefix=settings.api_v1_prefix) # 注册路由对象，将路由对象包含到应用中
 
