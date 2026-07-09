@@ -41,6 +41,9 @@ python -m pip install -r requirements.txt
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+
+# deactivate 退出虚拟环境
+deactivate
 python -m pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
