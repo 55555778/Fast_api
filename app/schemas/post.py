@@ -9,13 +9,13 @@ from app.schemas.user import UserRead
 
 class PostCreate(BaseModel):
     title:str = Field(min_length=1, max_length=200)
-    content:str=Field(min_length=1)
+    content:str=Field(min_length=1 )
 
 
 class PostUpdate(BaseModel):
     # id:int
-    title:Optional[str]=None
-    content:Optional[str]=None
+    title:Optional[str]=Field(default=None, min_length=1, max_length=200)
+    content:Optional[str]=Field(default=None,min_length=1)
 
 
 class PostRead(BaseModel):

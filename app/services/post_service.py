@@ -21,8 +21,8 @@ MAX_FILE_SIZE = 1 * 1024 * 1024  # 1MB
 
 
 
-def get_item(db:Session,id:int)->Post:
-    post = db.query(Post).filter(Post.id==id,Post.is_delete.is_(False)).first()
+def get_item(db:Session,post_id:int)->Post:
+    post = db.query(Post).filter(Post.id==post_id,Post.is_delete.is_(False)).first()
     if not post :
         raise HTTPException(status_code=404,detail="Post not found")
     return post
@@ -98,9 +98,9 @@ def delete(db:Session,id:int,current_user:User)->None:
         
 
 
-def detail(id:int,db:Session,current_user:User)->Post:
+def detail(post_id:int,db:Session,current_user:User)->Post:
 
-    post = get_item(db,id)
+    post = get_item(db,post_id)
 
     ensure_owner_or_admin(current_user,post.owner_id)
 
@@ -190,6 +190,7 @@ def unbind_tags(post_id:int,tag_id:int,db:Session,current_user:User)->Post:
           post.tags.remove(tag)
     else:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="Tag not bound to post")
+
 
     db.add(post)
     db.commit()

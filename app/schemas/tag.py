@@ -20,8 +20,6 @@ class TagRead(BaseModel):
         from_attributes = True
 
 
-class TagUpload(BaseModel):
-    name:str
 
 class TagListItem (BaseModel):
     items:list[TagRead]

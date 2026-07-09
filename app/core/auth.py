@@ -3,7 +3,7 @@ from fastapi import HTTPException,status
 from app.models.user import User
 
 
-def ensure_sefl_or_admin(current_user:User,user_id:int)->None:
+def ensure_self_or_admin(current_user:User,user_id:int)->None:
     # 确保当前用户是目标用户
     # 如果当前用户是管理员，直接返回
     if current_user.role == "admin":

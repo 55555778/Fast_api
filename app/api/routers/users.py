@@ -1,10 +1,10 @@
 
 
-from fastapi import APIRouter, Depends, HTTPException,status
+from fastapi import APIRouter, Depends, Path
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_db
-from app.core.auth import ensure_admin, ensure_sefl_or_admin
+from app.core.auth import ensure_admin, ensure_self_or_admin
 from app.models.user import User
 from app.schemas.user import UserCreate, UserRead, UserUpdate
 from app.services import user_service
@@ -30,25 +30,25 @@ async def create_user(user_in:UserCreate,
 
 
 @router.get("/{user_id}",response_model=UserRead) # 获取指定用户，返回用户对象，并设置响应模型为 UserRead
-async def get_user(user_id:int,db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
+async def get_user(user_id:int = Path(...,ge=1),db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
     # 确保当前用户是目标用户
-    ensure_sefl_or_admin(current_user,user_id)
+    ensure_self_or_admin(current_user,user_id)
     return user_service.get_user_id(user_id,db)
 
 
 
 
 @router.delete("/{user_id}",status_code=204) # 删除指定用户，返回状态码204
-async def delete_user(user_id:int,db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
-    ensure_sefl_or_admin(current_user,user_id)
+async def delete_user(user_id:int=Path(...,ge=1),db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
+    ensure_self_or_admin(current_user,user_id)
     # 删除用户 
     user_service.delete_user(user_id,db)
 
 
 
 @router.patch("/{user_id}",response_model=UserRead) # 更新指定用户，返回更新后的用户对象，并设置响应模型为 UserRead
-async def update_user(user_id:int,user_in:UserUpdate,db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
-    ensure_sefl_or_admin(current_user,user_id)
+async def update_user(user_in:UserUpdate,user_id:int=Path(...,ge=1),db:Session=Depends(get_db),current_user:User = Depends(get_current_user)): 
+    ensure_self_or_admin(current_user,user_id)
     return user_service.update_user(user_id,user_in,db)
 
 

@@ -39,8 +39,8 @@ def detail(post_id:int,db:Session,current_user:User)->list[Comment]:
 
 
 
-def delete(id:int,db:Session,current_user:User)->None:
-    comment = db.query(Comment).filter(Comment.id==id,Comment.is_delete.is_(False)).first()
+def delete(comment_id:int,db:Session,current_user:User)->None:
+    comment = db.query(Comment).filter(Comment.id==comment_id,Comment.is_delete.is_(False)).first()
     if not comment:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Comment not found")
     ensure_owner_or_admin(current_user,comment.owner_id)

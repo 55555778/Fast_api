@@ -1,15 +1,15 @@
 from datetime import datetime
 from typing import Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.schemas.post import PostRead
 from app.schemas.user import UserRead
 
 
 class CommentCreate(BaseModel):
-    content:str
-    post_id:int
+    content:str= Field(min_length=1,max_length=1000)
+    post_id:int=Field(ge=1)
   
 
 
@@ -45,7 +45,7 @@ class ListCommentItem(BaseModel):
 
 
 class CommentUpdate(BaseModel):
-    content: Optional[str] = None
+    content: Optional[str] = Field(default=None,min_length=1,max_length=1000)
 
 
 class CommentListResponse(BaseModel):
