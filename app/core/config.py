@@ -22,4 +22,7 @@ class Settings:
     admin_username:str=os.getenv("ADMIN_USERNAME","admin") # 管理员用户名
     admin_email:str=os.getenv("ADMIN_EMAIL","admin@example.com") # 管理员邮箱
     admin_password:str=os.getenv("ADMIN_PASSWORD","admin123456") # 管理员密码
+
+    # 日志配置
+    log_level:str=os.getenv("LOG_LEVEL","INFO") # 日志级别，默认INFO
 settings=Settings() # 获取应用配置实例

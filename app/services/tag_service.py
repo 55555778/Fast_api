@@ -1,6 +1,8 @@
 
 
 
+import logging
+
 from fastapi import HTTPException,status
 from sqlalchemy.orm import Session
 
@@ -11,7 +13,7 @@ from app.models.user import User
 from app.schemas.post import PostListResponse
 from app.schemas.tag import TagListItem, TagRead
 
-
+logger = logging.getLogger(__name__)
 def create(name:str,db:Session,user:User)->Tag:
     ensure_admin(user)
     tag =db.query(Tag).filter(Tag.name==name,Tag.is_delete.is_(False)).first()
@@ -21,6 +23,12 @@ def create(name:str,db:Session,user:User)->Tag:
     db.add(new_tag)
     db.commit()
     db.refresh(new_tag)
+    logger.info(
+    "Tag created: tag_id=%s name=%s operator_id=%s",
+    new_tag.id,
+    new_tag.name,
+    user.id,
+)
     return new_tag
     
 
@@ -32,6 +40,11 @@ def delete (tag_id:int,db:Session,user:User)->None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Tag not found")
     tag.is_delete=True
     db.commit()
+    logger.info(
+    "Tag deleted: tag_id=%s operator_id=%s",
+    tag.id,
+    user.id,
+)
 
 
 def update(tag_id:int,name:str,db:Session,user:User)->TagRead:
@@ -57,6 +70,12 @@ def update(tag_id:int,name:str,db:Session,user:User)->TagRead:
     db.add(tag)
     db.commit()
     db.refresh(tag)
+    logger.info(
+    "Tag updated: tag_id=%s name=%s operator_id=%s",
+    tag.id,
+    tag.name,
+    user.id,
+)
     return tag
 
 

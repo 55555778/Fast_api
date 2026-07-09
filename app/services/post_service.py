@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 from typing import Optional
 from uuid import uuid4
@@ -12,6 +13,7 @@ from app.models.tag import Tag
 from app.models.user import User
 from app.schemas.post import PostCreate, PostListResponse, PostUpdate
 
+logger = logging.getLogger(__name__)
 
 UPLOAD_DIR= Path("uploads")
 ALLOWED_CONTENT_TYPES={
@@ -33,9 +35,15 @@ def create(db:Session,post_in:PostCreate,current_user:User)->Post:
             content=post_in.content,
             owner_id=current_user.id
     )
+
     db.add(post)
     db.commit()
     db.refresh(post)
+    logger.info(
+       "Post created: post_id=%s owner_id=%s",
+        post.id,
+        current_user.id,
+    )
     return post
     
 
@@ -93,9 +101,17 @@ def update(post_id:int,db:Session,update_in:PostUpdate,current_user:User)->Post:
 def delete(db:Session,id:int,current_user:User)->None:
         post = get_item(db,id)
         ensure_owner_or_admin(current_user,post.owner_id)
+
+
+       
         post.is_delete=True
+
         db.commit()
-        
+        logger.info(
+            "Post deleted: post_id=%s operator_id=%s",
+            post.id,
+            current_user.id,
+        )
 
 
 def detail(post_id:int,db:Session,current_user:User)->Post:
@@ -148,7 +164,12 @@ async def upload(file:UploadFile,db:Session,current_user:User)->Post:
     db.add(post)
     db.commit()
     db.refresh(post)
-
+    logger.info(
+    "Post uploaded from file: post_id=%s filename=%s owner_id=%s",
+    post.id,
+    file.filename,
+    current_user.id,
+)
     return post 
 
 
@@ -170,6 +191,7 @@ def bind_tags(post_id:int,tag_id:int,db:Session,current_user:User)->Post:
     db.add(post)
     db.commit()
     db.refresh(post)
+    logger.info("Post bound: post_id=%s tag_id=%s",post.id,tag.id)
     return post
 
 
@@ -195,4 +217,5 @@ def unbind_tags(post_id:int,tag_id:int,db:Session,current_user:User)->Post:
     db.add(post)
     db.commit()
     db.refresh(post)
+    logger.info("Post unbound: post_id=%s tag_id=%s",post.id,tag.id)
     return post
