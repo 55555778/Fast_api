@@ -12,8 +12,20 @@ services:
     volumes: # 持久化 PostgreSQL 数据到主机的卷。
       - postgres_data:/var/lib/postgresql/data
 
+  api:
+    build: .
+    container_name: fastapi_learn_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@postgres:5432/fastapi_learn_demo
+    ports:
+      - '8000:8000'
+    depends_on:
+      - postgres
 volumes:
   postgres_data:
 
 # docker compose up -d
-# docker compose ps 启动
+# docker compose ps 查看容器状态
